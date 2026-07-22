@@ -1,22 +1,23 @@
-# QA Automation - Selenium + Java + TestNG
+# Automation Testing with Selenium + Java
 
-![Java](https://img.shields.io/badge/Java-17-ED8B00?logo=java)
-![Selenium](https://img.shields.io/badge/Selenium-4.27.0-43B02A?logo=selenium)
-![TestNG](https://img.shields.io/badge/TestNG-7.10.2-FF6C2C)
-![Maven](https://img.shields.io/badge/Maven-3.8+-C71A36?logo=apache-maven)
+Proyecto de automatización de pruebas para [AutomationExercise](https://www.automationexercise.com) usando Selenium WebDriver, Java y TestNG.
 
-Automation testing framework for [AutomationExercise](https://www.automationexercise.com) using **Selenium WebDriver**, **Java**, and **TestNG** with the **Page Object Model (POM)** design pattern.
+## Que incluye?
 
-## Architecture
+- Pruebas de Login (válido, inválido, campos vacíos)
+- Pruebas de inventario (ver productos, agregar al carrito)
+- Pruebas de compra (checkout completo con pago)
+
+## Estructura del proyecto
 
 ```
 src/
 ├── main/java/com/qaautomation/
-│   ├── pages/          # Page Object classes
+│   ├── pages/
 │   │   ├── LoginPage.java
 │   │   ├── InventoryPage.java
 │   │   └── CheckoutPage.java
-│   └── utils/          # Utility classes
+│   └── utils/
 │       └── DriverManager.java
 └── test/java/com/qaautomation/tests/
     ├── LoginTest.java
@@ -28,39 +29,44 @@ testng.xml
 
 ## Page Object Model
 
-Each page of the application has its own class that encapsulates:
-- **Locators** — element selectors using `By` strategy
-- **Methods** — actions that can be performed on that page
+Cada página tiene su propia clase con los localizadores y los métodos.
+Los tests solo llaman a esos métodos, no trabajan con los elementos directamente.
 
-Tests only call business-level methods, never interact with locators directly.
+```java
+// Ejemplo de Page Object
+public class LoginPage {
+    WebDriver driver;
+    By username = By.id("user");
+    By password = By.id("pass");
+    By loginBtn = By.id("login");
 
-## Tests
+    public void login(String user, String pass) {
+        driver.findElement(username).sendKeys(user);
+        driver.findElement(password).sendKeys(pass);
+        driver.findElement(loginBtn).click();
+    }
+}
+```
 
-| Module     | Tests | Coverage |
-|------------|-------|----------|
-| Login      | 5     | Valid login, invalid credentials, empty fields, empty password, multiple registrations |
-| Inventory  | 3     | View products, add to cart, verify names and prices |
-| Purchase   | 4     | Full checkout with payment, multiple products, remove from cart, checkout validation |
-
-## Run Tests
+## Como ejecutar las pruebas
 
 ```bash
-# Run all tests
+# Todas las pruebas
 mvn clean test
 
-# Run a specific test class
+# Una clase especifica
 mvn test -Dtest=LoginTest
 
-# Run a specific test method
+# Un metodo especifico
 mvn test -Dtest=LoginTest#testSuccessfulLogin
 ```
 
-## Reports
+## Requisitos
 
-HTML reports are generated at `target/surefire-reports/index.html`
-
-## Requirements
-
-- Java 17+
+- Java 17 o superior
 - Maven 3.8+
-- Chrome / Firefox / Edge browser
+- Navegador Chrome, Firefox o Edge
+
+## Reportes
+
+Los reportes HTML se generan en `target/surefire-reports/index.html`
