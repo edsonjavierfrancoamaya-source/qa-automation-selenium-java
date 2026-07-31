@@ -13,12 +13,14 @@ Proyecto de automatización de pruebas para [AutomationExercise](https://www.aut
 ```
 src/
 ├── main/java/com/qaautomation/
-│   ├── pages/
-│   │   ├── LoginPage.java
-│   │   ├── InventoryPage.java
-│   │   └── CheckoutPage.java
-│   └── utils/
-│       └── DriverManager.java
+│   ├── base/
+│   │   └── BaseTest.java      # Setup del WebDriver y hooks
+│   └── pages/
+│       ├── LoginPage.java
+│       ├── InventoryPage.java
+│       ├── CartPage.java
+│       ├── CheckoutPage.java
+│       └── SignupPage.java
 └── test/java/com/qaautomation/tests/
     ├── LoginTest.java
     ├── InventoryTest.java
