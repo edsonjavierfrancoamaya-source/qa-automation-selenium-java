@@ -1,20 +1,20 @@
-# Automation Testing with Selenium + Java
+# QA Automation - Selenium + Java
 
-Proyecto de automatización de pruebas para [AutomationExercise](https://www.automationexercise.com) usando Selenium WebDriver, Java y TestNG.
+Suite E2E con Selenium WebDriver, TestNG y Maven sobre [AutomationExercise](https://www.automationexercise.com). Usa el patron Page Object Model.
 
-## Que incluye?
+## Que cubre
 
-- Pruebas de Login (válido, inválido, campos vacíos)
-- Pruebas de inventario (ver productos, agregar al carrito)
-- Pruebas de compra (checkout completo con pago)
+- Login: usuario valido, invalido y campos vacios
+- Inventario: listar productos y agregar al carrito
+- Compra: flujo completo de checkout con pago
 
-## Estructura del proyecto
+## Estructura
 
 ```
 src/
 ├── main/java/com/qaautomation/
 │   ├── base/
-│   │   └── BaseTest.java      # Setup del WebDriver y hooks
+│   │   └── BaseTest.java      # setup del WebDriver y hooks
 │   └── pages/
 │       ├── LoginPage.java
 │       ├── InventoryPage.java
@@ -31,44 +31,42 @@ testng.xml
 
 ## Page Object Model
 
-Cada página tiene su propia clase con los localizadores y los métodos.
-Los tests solo llaman a esos métodos, no trabajan con los elementos directamente.
+Cada pagina tiene su clase con los localizadores y metodos; los tests solo llaman metodos y nunca tocan elementos directamente. Los localizadores apuntan a los atributos `data-qa` que la app expone:
 
 ```java
-// Ejemplo de Page Object
 public class LoginPage {
-    WebDriver driver;
-    By username = By.id("user");
-    By password = By.id("pass");
-    By loginBtn = By.id("login");
+    private final WebDriver driver;
 
-    public void login(String user, String pass) {
-        driver.findElement(username).sendKeys(user);
-        driver.findElement(password).sendKeys(pass);
-        driver.findElement(loginBtn).click();
+    private final By loginEmail = By.cssSelector("input[data-qa='login-email']");
+    private final By loginPassword = By.cssSelector("input[data-qa='login-password']");
+    private final By loginButton = By.cssSelector("button[data-qa='login-button']");
+
+    public LoginPage(WebDriver driver) {
+        this.driver = driver;
+    }
+
+    public void login(String email, String password) {
+        driver.findElement(loginEmail).sendKeys(email);
+        driver.findElement(loginPassword).sendKeys(password);
+        driver.findElement(loginButton).click();
     }
 }
 ```
 
-## Como ejecutar las pruebas
+## Correr los tests
 
 ```bash
-# Todas las pruebas
-mvn clean test
-
-# Una clase especifica
-mvn test -Dtest=LoginTest
-
-# Un metodo especifico
-mvn test -Dtest=LoginTest#testSuccessfulLogin
+mvn clean test                          # todas
+mvn test -Dtest=LoginTest               # una clase
+mvn test -Dtest=LoginTest#testSuccessfulLogin   # un metodo
 ```
 
 ## Requisitos
 
-- Java 17 o superior
+- Java 17+
 - Maven 3.8+
-- Navegador Chrome, Firefox o Edge
+- Chrome, Firefox o Edge
 
 ## Reportes
 
-Los reportes HTML se generan en `target/surefire-reports/index.html`
+Los reportes HTML quedan en `target/surefire-reports/index.html`.
